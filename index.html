@@ -144,7 +144,9 @@ footer .wrap { display: grid; gap: 8px; }
 
 
 /* faixa de lançamento + compra */
-.launchbar { background: #1a1405; color: #ffe7a6; font-size: 14px; border-bottom: 1px solid rgba(255,200,61,.25); }
+.launchbar { background: #c8161d; color: #fff; font-size: 15px; font-weight: 600; text-align: center; border-bottom: 1px solid rgba(0,0,0,.25); }
+.launchbar .lb b { color: #fff; font-weight: 800; }
+.launchbar .lb .cd { color: #ffe066; }
 .lb { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; padding-block: 10px; text-align: center; }
 .lb b { color: var(--amber); font-variant-numeric: tabular-nums; }
 .lb s { opacity: .7; }
@@ -199,7 +201,7 @@ footer .wrap { display: grid; gap: 8px; }
 @media (prefers-reduced-motion: reduce) { .buy { transition: none; } }
 </style>
 
-<div class="launchbar"><div class="wrap lb"><span class="lb-dot" aria-hidden="true"></span><span>Preço de lançamento: de <s>R$ 39,98</s> por <b>R$ 9,99</b></span><span class="lb-sep" aria-hidden="true">·</span><span>termina em <b class="cd" data-cdtext>7 dias</b></span></div></div>
+<div class="launchbar"><div class="wrap lb"><span>PREÇO DE LANÇAMENTO: <b>R$ 9,99</b> só até <b>16/12</b>. Depois volta para R$ 39,98</span><span class="lb-sep" aria-hidden="true">·</span><span>termina em <b class="cd" data-cdtext>5 dias</b></span></div></div>
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -382,7 +384,7 @@ footer .wrap { display: grid; gap: 8px; }
   // Link de pagamento da Kiwify (cole aqui quando o produto estiver criado).
   const CHECKOUT = "https://pay.kiwify.com.br/MtqfbU4";
   // Fim do preço de lançamento (horário de Brasília). Depois dessa data a página mostra R$ 39,98 sozinha.
-  const DEADLINE = new Date("2026-12-07T23:59:59-03:00").getTime();
+  const DEADLINE = new Date("2026-12-16T23:59:59-03:00").getTime();
   const PRICE_LAUNCH = "9,99", PRICE_FULL = "39,98";
   if (CHECKOUT) {
     document.querySelectorAll("[data-buy]").forEach(a => { a.href = CHECKOUT; a.target = "_blank"; a.rel = "noopener"; });
